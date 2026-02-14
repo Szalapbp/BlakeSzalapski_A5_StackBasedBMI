@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlakeSzalapski_A5_StackBasedBMI.BMIResultPage"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="20">
+
+        <Label x:Name="BmiLabel"
+               FontSize="26"
+               TextColor="Purple"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="CategoryLabel"
+               FontSize="20"
+               HorizontalOptions="Center" />
+
+        <Button Text="View Health Recommendations"
+                BackgroundColor="Green"
+                TextColor="White"
+                Clicked="GoToRecommendations_Clicked" />
+
+        <Button Text="Back to Input Page"
+                BackgroundColor="Gray"
+                TextColor="White"
+                Clicked="BackToInput_Clicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

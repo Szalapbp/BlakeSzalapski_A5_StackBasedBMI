@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlakeSzalapski_A5_StackBasedBMI.MainPage"
+             Padding="20">
+            
+
+    <ScrollView>
+        <VerticalStackLayout
+            Spacing="25">
+
+            <Label Text="BMI Calculator" FontSize="28" HorizontalOptions="Center" TextColor="Purple"></Label>
+
+            <!-- Gender Selection and border areas for male and female images-->
+            <Label Text="SelectGender" FontSize="20" HorizontalOptions="Center"></Label>
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Border x:Name="MaleBorder" Stroke="Transparent" StrokeThickness="3" Padding="5">
+                    <Image Source="male.jpg" HeightRequest="120">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Male_Tapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
+
+                <Border x:Name="FemaleBorder" Stroke="Transparent" StrokeThickness="3" Padding="5">
+                    <Image Source="female.jpg" HeightRequest="120">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Female_Tapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
+            </HorizontalStackLayout>
+            
+            <!-- Weight Slider -->
+            <Label Text="Weight (lbs)" FontSize="18" />
+            <Slider x:Name="WeightSlider" Minimum="0" Maximum="300" Value="90" ValueChanged="SliderChanged" />
+            <Label x:Name="WeightLabel" Text="Weight: 90 lbs" />
+            <!-- Height Slider -->
+            <Label Text="Height (inches)" FontSize="18" />
+            <Slider x:Name="HeightSlider" Minimum="0" Maximum="100" Value="50" ValueChanged="SliderChanged" />
+            <Label x:Name="HeightLabel" Text="Height: 50 in" />
+
+
+            <!-- Nav button-->
+            <Button Text="Calculate BMI"
+                    BackgroundColor="DarkBlue"
+                    TextColor="White"
+                    Clicked="GoToResult_Clicked" />
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
